@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [ "desafio-01" ]
+  pull_request:
+    branches: [ "desafio-01" ]
+
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up
+        run: echo "CI started"
+      - name: Build (placeholder)
+        run: echo "build: no-op"
+      - name: Lint (placeholder)
+        run: echo "lint: no-op"
