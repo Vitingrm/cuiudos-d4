@@ -8,3 +8,7 @@ __pycache__/
 # Misc
 .DS_Store
 .env
+
+# Build / dados locais
+dist/
+db.sqlite3
