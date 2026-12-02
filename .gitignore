@@ -1,0 +1,14 @@
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Misc
+.DS_Store
+.env
+
+# Build / dados locais
+dist/
+db.sqlite3
