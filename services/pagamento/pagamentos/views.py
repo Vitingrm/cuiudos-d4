@@ -34,7 +34,7 @@ def listar(request):
     if status := request.GET.get("status"):
         qs = qs.filter(status=status)
     resumo = {
-        row["status"]: {"quantidade": row["quantidade"], "total": str(row["total"])}
+        row["status"]: {"quantidade": row["quantidade"], "total": str(Decimal(row["total"] or 0).quantize(Decimal("0.01")))}
         for row in qs.order_by().values("status").annotate(quantidade=Count("id"), total=Sum("valor"))
     }
     return JsonResponse({"resumo": resumo, "resultados": [p.como_dict() for p in qs[:200]]})
